@@ -262,15 +262,20 @@ def Tchebycheff_scalarize(loss_fns, outputs_K, y_K, z_ref, pref, mu=0.001):
     # extend z_ref and pref to match the shape of loss_matrix
     z_ref = z_ref.unsqueeze(1).expand(-1, N)
     pref = pref.unsqueeze(1).expand(-1, N)
+    ## outputs_K[i] 的形状是 [N, C] = [4, 10]
+    # y_K[i] 的形状是 [N] = [4]
+    # loss_fns[j] 被调用时，会同时计算所有N个样本的损失，返回[N]形状损失值
     loss_matrix = torch.zeros(K, M, N, device=outputs_K.device)
     for i in range(K):
         for j in range(M):
             loss_matrix[i, j] = loss_fns[j](outputs_K[i], y_K[i])
-    
+    #形状上移除了第0维，变为[m,n]
     smoothmax_loss = smoothmax(loss_matrix, 0, mu)
 
     # try min
+    #逐元素乘法
     weighted_term = pref * smoothmax_loss
+    # 形状上移除了第0维,变为[n]
     smoothmin_loss = smoothmin(weighted_term, 0, mu)
     scalarized_loss = -smoothmin_loss
 
@@ -291,6 +296,7 @@ def Tchebycheff_scalarize(loss_fns, outputs_K, y_K, z_ref, pref, mu=0.001):
         loss_max = loss_max.max(dim=0)[0]
 
     # scalarized_loss = -scalarized_loss
+    # 形状scalarized_loss是（N）形状。loss_max是（M）
     return scalarized_loss, loss_max
 
 

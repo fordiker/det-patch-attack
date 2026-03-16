@@ -15,21 +15,21 @@ ROOT_PATH = ABS_PATH
 sys.path.append(ROOT_PATH)
 
 
-LOSS_PATH = os.path.join(ROOT_PATH, "results/Linf",
-                         'cifar10', 'steps50', 'SetAPGD', 'n_restarts1_K5_LossNum8')
-ANALYZE_PATH = os.path.join(ROOT_PATH, "ANALYZE", 'cifar10')
-
-R18_ID_LIST = ["Rade2021Helper_R18_extra",
-               "Rade2021Helper_R18_ddpm", "Sehwag2021Proxy_R18"]
-R50_ID_LIST = ["Chen2020Adversarial"]
-WR28_10_ID_LIST = ["Gowal2020Uncovering_28_10_extra",
-                   "Wang2023Better_WRN-28-10", "Rebuffi2021Fixing_28_10_cutmix_ddpm"]
-WR34_10_ID_LIST = ["Sehwag2021Proxy", "Rade2021Helper_extra"]
-WR70_16_ID_LIST = ["Gowal2021Improving_70_16_ddpm_100m",
-                   "Gowal2020Uncovering_70_16_extra", "Rebuffi2021Fixing_70_16_cutmix_extra"]
-
-ID_LIST = R18_ID_LIST + R50_ID_LIST + \
-    WR28_10_ID_LIST + WR34_10_ID_LIST + WR70_16_ID_LIST
+# LOSS_PATH = os.path.join(ROOT_PATH, "results/Linf",
+#                          'cifar10', 'steps50', 'SetAPGD', 'n_restarts1_K5_LossNum8')
+# ANALYZE_PATH = os.path.join(ROOT_PATH, "ANALYZE", 'cifar10')
+#
+# R18_ID_LIST = ["Rade2021Helper_R18_extra",
+#                "Rade2021Helper_R18_ddpm", "Sehwag2021Proxy_R18"]
+# R50_ID_LIST = ["Chen2020Adversarial"]
+# WR28_10_ID_LIST = ["Gowal2020Uncovering_28_10_extra",
+#                    "Wang2023Better_WRN-28-10", "Rebuffi2021Fixing_28_10_cutmix_ddpm"]
+# WR34_10_ID_LIST = ["Sehwag2021Proxy", "Rade2021Helper_extra"]
+# WR70_16_ID_LIST = ["Gowal2021Improving_70_16_ddpm_100m",
+#                    "Gowal2020Uncovering_70_16_extra", "Rebuffi2021Fixing_70_16_cutmix_extra"]
+#
+# ID_LIST = R18_ID_LIST + R50_ID_LIST + \
+#     WR28_10_ID_LIST + WR34_10_ID_LIST + WR70_16_ID_LIST
 
 
 # LOSS_PATH = os.path.join(ROOT_PATH, "results", 'imagenet', 'SetAPGD-50-1-8', 'Linf')
@@ -41,7 +41,7 @@ ID_LIST = R18_ID_LIST + R50_ID_LIST + \
 
 # LOSS_PATH = os.path.join(ROOT_PATH, "results_new", 'SetAPGD-50-1-3', 'Linf')
 # ANALYZE_PATH = os.path.join(ROOT_PATH, "ANALYZE_new", 'cifar10')
-#
+
 # R18_ID_LIST = ["Rade2021Helper_R18_extra", "Rade2021Helper_R18_ddpm", "Sehwag2021Proxy_R18"]
 # R50_ID_LIST = ["Chen2020Adversarial"]
 # WR28_10_ID_LIST = ["Gowal2020Uncovering_28_10_extra", "Wang2023Better_WRN-28-10", "Rebuffi2021Fixing_28_10_cutmix_ddpm"]
@@ -49,6 +49,13 @@ ID_LIST = R18_ID_LIST + R50_ID_LIST + \
 # WR70_16_ID_LIST = ["Gowal2021Improving_70_16_ddpm_100m", "Gowal2020Uncovering_70_16_extra", "Rebuffi2021Fixing_70_16_cutmix_extra"]
 #
 # ID_LIST = R18_ID_LIST + R50_ID_LIST + WR28_10_ID_LIST + WR34_10_ID_LIST + WR70_16_ID_LIST
+
+LOSS_PATH = os.path.join(ROOT_PATH, "results/Linf", 'imagenet','steps20','SetAPGD','n_restarts1_K1_LossNum8')
+ANALYZE_PATH = os.path.join(ROOT_PATH, "ANALYZE", 'imagenet')
+R18_ID_LIST = ["Salman2020Do_R18"]
+R50_ID_LIST = ["Salman2020Do_R50", "Wong2020Fast",  "Engstrom2019Robustness"]
+WR50_2_ID_LIST = ["Salman2020Do_50_2"]
+ID_LIST = R18_ID_LIST + R50_ID_LIST + WR50_2_ID_LIST
 
 class StepLRScheduler:
     def __init__(self, init_lr, step_size, gamma):

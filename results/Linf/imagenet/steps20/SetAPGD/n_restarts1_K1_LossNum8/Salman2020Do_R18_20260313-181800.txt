@@ -1,0 +1,8 @@
+loss_num	8
+K	1
+atk_eps	0.015686275
+atk_type	Linf
+atk_steps	20
+n_restarts	1
+run_time	152.23653197288513
+Attack success rate: 0.7384

@@ -15,9 +15,10 @@ if __name__ == "__main__":
             load_model(model, dataset="imagenet", threat_model="Linf")
         except:
             print(f"skip: {model}")
-
+    # 尝试截断其他
+    models = ["Rade2021Helper_R18_extra"]
     # cifar10
-    models = [
+    modelsyuan = [
         "Andriushchenko2020Understanding",
         "Carmon2019Unlabeled",
         "Sehwag2020Hydra",
@@ -66,9 +67,10 @@ if __name__ == "__main__":
             load_model(model, dataset="cifar10", threat_model="Linf")
         except:
             print(f"skip: {model}")
-
+    #尝试截断其他
+    models=[]
     # cifar100
-    models = [
+    modelsyuan = [
         "Rice2020Overfitting",
         "Rebuffi2021Fixing_70_16_cutmix_ddpm",
         "Rebuffi2021Fixing_28_10_cutmix_ddpm",

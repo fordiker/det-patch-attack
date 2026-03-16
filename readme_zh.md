@@ -85,6 +85,29 @@ uv run python run_analysis.py
 - 生成损失函数组合的投票统计
 - 输出分析结果到 `ANALYZE/` 目录
 
+### 目标检测攻击 MVP（YOLOv8）
+
+仓库现已包含一个面向目标检测的 **MVP 适配版本**（基于 YOLOv8）。
+
+安装依赖：
+
+```bash
+uv add ultralytics
+```
+
+使用配置运行：
+
+```bash
+uv run python run_experiments.py \
+  --script run_attack_det.py \
+  --config configs/detection/YOLOv8_MOS_MVP_coco.yaml
+```
+
+说明：
+- 当前为非定向“压低检测置信度”的 MVP 基线。
+- 输出基于分数下降的统计指标与图像级成功率。
+- 原有分类攻击流程不受影响。
+
 ---
 
 ## 📁 项目结构

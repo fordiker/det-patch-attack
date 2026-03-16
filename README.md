@@ -85,6 +85,29 @@ This script will:
 - Generate voting statistics for loss function combinations
 - Output analysis results to `ANALYZE/` directory
 
+### Detection Attack MVP (YOLOv8)
+
+This repository now includes an **MVP adaptation** for object detection attacks with YOLOv8.
+
+Install dependency:
+
+```bash
+uv add ultralytics
+```
+
+Run with config:
+
+```bash
+uv run python run_experiments.py \
+  --script run_attack_det.py \
+  --config configs/detection/YOLOv8_MOS_MVP_coco.yaml
+```
+
+Notes:
+- This is an MVP baseline for non-targeted suppression of detection confidence.
+- It reports score-drop based metrics and image-level success rate.
+- The original classification pipeline remains unchanged.
+
 ---
 
 ## 📁 Project Structure

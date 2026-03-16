@@ -1,0 +1,12 @@
+det_model	yolov8n.pt
+images_dir	datasets/coco/val2017
+num_images	200
+atk_eps	0.031372549
+atk_steps	20
+atk_step_size	0.007843137
+loss_num	3
+avg_clean_score	0.5296956047415733
+avg_adv_score	0.5244679710268975
+relative_score_drop	0.009869127981959137
+image_level_success_rate	1.0
+run_time	101.06551218032837

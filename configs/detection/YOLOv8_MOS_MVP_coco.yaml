@@ -1,0 +1,31 @@
+# Detection MVP attack config (YOLOv8 + COCO val2017)
+# Run with:
+# uv run python run_experiments.py --script run_attack_det.py --config configs/detection/YOLOv8_MOS_MVP_coco.yaml
+
+# Runtime
+batch_size: 1
+use_cuda: True
+
+# Detection model and data
+det_model: "yolov8n.pt"
+images_dir: "datasets/coco/val2017"
+coco_ann: "datasets/coco/annotations/instances_val2017.json"
+imgsz: 640
+max_images: 200
+
+# Attack
+atk_eps: 0.031372549    # 8/255
+atk_steps: 50
+atk_step_size: 0.007843137 # 2/255
+atk_restarts: 5
+atk_momentum: 0.75
+objective_weights: ""      # e.g. "1.0,1.0,2.0"
+objective_directions: ""   # e.g. "1,-1,1"
+
+# Multi-objective settings
+loss_profile: "yolo_train"
+loss_num: 3
+K: 1
+
+# Output
+results_dir: "results_det"
